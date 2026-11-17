@@ -4,14 +4,6 @@
 
 Chức năng chính: duyệt & tìm kiếm khóa học, xem chi tiết (tổng quan, bài học, đánh giá), giỏ hàng & thanh toán giả lập, học qua video với lưu tiến độ, hỏi đáp (Q&A), nộp project, hồ sơ giảng viên/học viên, thông báo, xem lại dữ liệu khi mất mạng. Ngoài ra có đăng ký bằng email (OTP) kèm CAPTCHA, xác thực hai lớp (2FA), trợ lý AI (Google Gemini), giao diện sáng/tối và hai ngôn ngữ (Tiếng Việt / English).
 
-## Thành viên
-
-| Họ tên         | MSSV     | Vai trò                      |
-| -------------- | -------- | ---------------------------- |
-| Lê Hoàng Khang | 23701881 | Team Lead · Backend · DevOps |
-| Nguyễn Văn Sỹ  | 23724681 | Mobile Lead · UI/UX          |
-| Hoàng Ngọc Hải | 23730741 | Mobile · QA · Performance    |
-
 ## Cấu trúc
 
 ```
