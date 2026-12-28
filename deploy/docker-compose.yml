@@ -5,8 +5,9 @@
 # (Postgres, Prometheus, Loki, /metrics... KHÔNG có `ports:` -> không thể truy cập từ ngoài).
 #
 # Profile tùy chọn (bật bằng COMPOSE_PROFILES trong .env hoặc `--profile`):
-#   mail   -> Mailpit: hộp thư giả bắt email dev/staging (chỉ xem được qua SSH tunnel)
-#   status -> Uptime Kuma: trang theo dõi uptime (cần thêm caddy/sites/status.caddy)
+#   monitoring -> Prometheus + Loki + Alloy + Grafana + exporters (cần VPS >= 4 GB RAM)
+#   mail       -> Mailpit: hộp thư giả bắt email dev/staging (chỉ xem được qua SSH tunnel)
+#   status     -> Uptime Kuma: trang theo dõi uptime (cần thêm caddy/sites/status.caddy)
 
 name: elearning
 
@@ -204,6 +205,7 @@ services:
   # ---------------------------------------------------------------------------
   prometheus:
     <<: *service-defaults
+    profiles: ["monitoring"]
     image: prom/prometheus:v3.15.0
     container_name: elearning-prometheus
     mem_limit: 384m
@@ -228,6 +230,7 @@ services:
 
   loki:
     <<: *service-defaults
+    profiles: ["monitoring"]
     image: grafana/loki:3.7
     container_name: elearning-loki
     mem_limit: 384m
@@ -240,6 +243,7 @@ services:
 
   alloy:
     <<: *service-defaults
+    profiles: ["monitoring"]
     image: grafana/alloy:v1.20.1
     container_name: elearning-alloy
     mem_limit: 256m
@@ -261,6 +265,7 @@ services:
 
   grafana:
     <<: *service-defaults
+    profiles: ["monitoring"]
     image: grafana/grafana:13.0
     container_name: elearning-grafana
     mem_limit: 384m
@@ -272,7 +277,7 @@ services:
       GF_SERVER_DOMAIN: "grafana.${DOMAIN}"
       GF_SERVER_ROOT_URL: "https://grafana.${DOMAIN}/"
       GF_SECURITY_ADMIN_USER: "${GRAFANA_ADMIN_USER:-admin}"
-      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in deploy/.env}"
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:-}"
       GF_SECURITY_COOKIE_SECURE: "true"
       GF_SECURITY_DISABLE_GRAVATAR: "true"
       GF_USERS_ALLOW_SIGN_UP: "false"
@@ -295,6 +300,7 @@ services:
 
   node-exporter:
     <<: *service-defaults
+    profiles: ["monitoring"]
     image: prom/node-exporter:v1.12.1
     container_name: elearning-node-exporter
     mem_limit: 64m
@@ -312,6 +318,7 @@ services:
 
   cadvisor:
     <<: *service-defaults
+    profiles: ["monitoring"]
     image: ghcr.io/google/cadvisor:v0.60.6
     container_name: elearning-cadvisor
     mem_limit: 256m
@@ -333,6 +340,7 @@ services:
 
   postgres-exporter:
     <<: *service-defaults
+    profiles: ["monitoring"]
     image: prometheuscommunity/postgres-exporter:v0.20.1
     container_name: elearning-postgres-exporter
     mem_limit: 64m

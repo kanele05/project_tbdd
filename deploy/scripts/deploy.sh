@@ -41,20 +41,24 @@ config_changed() {
   echo "$new" >".state/${name}"
 }
 
-if config_changed prometheus prometheus; then
+service_running() {
+  [ "$(docker inspect --format '{{.State.Running}}' "$1" 2>/dev/null || echo false)" = "true" ]
+}
+
+if service_running elearning-prometheus && config_changed prometheus prometheus; then
   log "Cấu hình Prometheus đổi -> restart"
   docker compose restart prometheus
 fi
-if config_changed loki loki; then
+if service_running elearning-loki && config_changed loki loki; then
   log "Cấu hình Loki đổi -> restart"
   docker compose restart loki
 fi
-if config_changed alloy alloy; then
+if service_running elearning-alloy && config_changed alloy alloy; then
   log "Cấu hình Alloy đổi -> restart"
   docker compose restart alloy
 fi
 # Dashboard Grafana tự nạp lại sau tối đa 60 giây; chỉ datasource/provider (provisioning) cần restart.
-if config_changed grafana grafana/provisioning; then
+if service_running elearning-grafana && config_changed grafana grafana/provisioning; then
   log "Provisioning Grafana đổi -> restart"
   docker compose restart grafana
 fi

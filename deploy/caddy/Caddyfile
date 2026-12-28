@@ -72,16 +72,16 @@ api.{$DOMAIN} {
 	reverse_proxy web:8080
 }
 
-# --- Grafana --------------------------------------------------------------------
-grafana.{$DOMAIN} {
-	import common
-
-	# Grafana tự gửi X-Frame-Options/nosniff nhưng không gửi HSTS -> chỉ thêm HSTS (không import security_headers
-	# để khỏi gửi trùng X-Frame-Options với giá trị khác).
-	header Strict-Transport-Security "max-age=15552000"
-
-	reverse_proxy grafana:3000
-}
+# --- Grafana (tắt mặc định - bỏ comment khi bật COMPOSE_PROFILES=monitoring) ----
+# grafana.{$DOMAIN} {
+# 	import common
+#
+# 	# Grafana tự gửi X-Frame-Options/nosniff nhưng không gửi HSTS -> chỉ thêm HSTS (không import security_headers
+# 	# để khỏi gửi trùng X-Frame-Options với giá trị khác).
+# 	header Strict-Transport-Security "max-age=15552000"
+#
+# 	reverse_proxy grafana:3000
+# }
 
 # --- Site tùy chọn (status, mail...) ---------------------------------------------
 # Đặt file *.caddy vào thư mục sites/ để bật; không có file nào thì dòng này không làm gì cả.
